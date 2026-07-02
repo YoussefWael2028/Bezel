@@ -1,0 +1,14 @@
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.typed-words {
+  border-right: 3px solid;
+  animation: blink 1s step-end infinite;
+}
+
+.source {
+  font-family: 'Source Sans Pro', sans-serif;
+}

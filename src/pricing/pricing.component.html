@@ -1,0 +1,16 @@
+<div id="Pricing" class="bg-[#f1f1f1] py-5 px-5 relative overflow-hidden">
+    <span class="pointer-events-none absolute left-1/2 -translate-x-1/2 top-28 select-none text-[100px] font-extrabold leading-none text-gray-900/10 md:text-[100px]">
+    C
+  </span>
+  <h2 class="text-center text-5xl font-bold mt-36">
+    Cheap Prices
+  </h2>
+
+  <p class="text-center text-gray-500 mt-6">
+    we provide the best quality
+  </p>
+   <div class="flex flex-wrap justify-center gap-6 mt-10">
+@for (tier of pricingTiers; track tier.name) {
+  <app-pricing-card [tier]="tier" />
+}
+</div>

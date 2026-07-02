@@ -1,0 +1,30 @@
+
+    <div [class]="tier().isHighlighted
+  ? 'w-full md:w-[280px] bg-white shadow-sm scale-110'
+  : 'w-full md:w-[280px] bg-white shadow-sm'">
+      <div class="p-6 border-b flex items-center justify-between">
+        <p>{{tier().name}}</p>
+@if (tier().isHighlighted) {
+  <span class="bg-sky-500 text-white text-sm px-3 py-1 rounded-full">
+    Best Value
+  </span>
+}
+</div>
+<h1 [class]="tier().isHighlighted
+  ? 'text-5xl font-bold ml-5 text-sky-500 mt-2'
+  : 'text-5xl font-bold ml-5'">
+  <span class="text-base font-normal align-top">$</span>{{ tier().price }}
+</h1>
+      <div class="p-6">
+        <ul class="text-gray-500">
+          <li class="py-3 list-none">{{tier().features[0]}}</li>
+          <li class="py-3 list-none">{{tier().features[1]}}</li>
+          <li class="py-3 list-none">{{tier().features[2]}}</li>
+          <li class="py-3 list-none">{{tier().features[3]}}</li>
+        </ul>
+
+        <button class="bg-sky-500 text-white px-5 py-2 rounded hover:bg-sky-400 transition-colors duration-300 my-5">
+          Sign Up
+        </button>
+      </div>
+

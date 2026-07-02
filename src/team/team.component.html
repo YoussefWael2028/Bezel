@@ -1,0 +1,14 @@
+<div id="team-section" class="mt-32">
+  <h2 class="text-center text-5xl font-extrabold" id="team">
+    Creative Team
+  </h2>
+  <p class="text-center text-gray-500">
+    we are digital thinkers
+  </p>
+  <div class="flex flex-wrap justify-center gap-4 my-10">
+    @for (member of members; track member.name) {
+      <app-team-card [member]="member" [visible]="member.visible" />
+    }
+  </div>
+</div>
+

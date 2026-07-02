@@ -1,0 +1,62 @@
+<section id="home" class="relative h-screen w-full overflow-hidden bg-black">
+
+  @for (slide of slides; track slide.title; let i = $index) {
+    <div
+      class="absolute inset-0 transition-transform duration-700 ease-in-out"
+      [style.transform]="'translateX(' + ((i - currentSlide()) * 100) + '%)'"
+    >
+      <img [src]="slide.image" [alt]="slide.title" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+        <h1
+          class="hero-title mb-4 max-w-4xl text-6xl font-extrabold leading-tight text-white md:text-8xl"
+          [class.hero-title--active]="currentSlide() === i"
+        >
+          {{ slide.title }}
+        </h1>
+        <p
+          class="hero-subtitle mb-8 max-w-xl text-lg text-white/80 md:text-xl"
+          [class.hero-subtitle--active]="currentSlide() === i"
+        >
+          {{ slide.subtitle }}
+        </p>
+        <div
+          class="hero-buttons flex gap-4"
+          [class.hero-buttons--active]="currentSlide() === i"
+        >
+          <a [href]="slide.primaryLink"
+             class="rounded bg-cyan-500 px-8 py-3 font-bold text-white transition-colors hover:bg-cyan-600">
+            {{ slide.primaryCta }}
+          </a>
+          <a [href]="slide.secondaryLink"
+             class="rounded border-2 border-white px-8 py-3 font-bold text-white transition-colors hover:bg-white hover:text-slate-900">
+            {{ slide.secondaryCta }}
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="absolute left-0 top-1/2 z-20 flex -translate-y-1/2 flex-col">
+    <button (click)="prev()" aria-label="Previous slide"
+      class="flex h-16 w-16 items-center justify-center border border-white/30 text-xl text-white transition-colors hover:bg-white/10">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <button (click)="next()" aria-label="Next slide"
+      class="flex h-16 w-16 items-center justify-center border border-white/30 text-xl text-white transition-colors hover:bg-white/10">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+    @for (slide of slides; track slide.title; let i = $index) {
+      <button (click)="goToSlide(i)" [attr.aria-label]="'Go to slide ' + (i + 1)"
+        [class]="currentSlide() === i ? 'h-1 w-10 bg-white transition-all' : 'h-1 w-6 bg-white/30 transition-all'">
+      </button>
+    }
+  </div>
+
+</section>
+
+
